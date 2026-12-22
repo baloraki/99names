@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { JsonLd } from '@/components/JsonLd'
-import { NameDetailStarToggle } from '@/components/NameDetailStarToggle'
+import { NameProgressActions } from './NameProgressActions'
+import { ShareName } from './ShareName'
+import { shareCard } from '@/lib/shareCard'
+import { PronunciationAudio } from './PronunciationAudio'
 import { names } from '@/data/names'
 import { getLocalizedNamePath, getLocalizedNamesPath, getLocalizedStaticPath } from '@/lib/seo'
 import { breadcrumbJsonLd, nameFaqJsonLd, nameLearningResourceJsonLd } from '@/lib/structuredData'
@@ -29,7 +32,7 @@ const labels = {
     reviewContactLink: 'Get in touch',
     previous: 'Previous name',
     next: 'Next name',
-    related: 'Related names',
+    related: 'More names',
     faq: 'Frequently asked questions',
     qMeaning: (name: string) => `What does ${name} mean?`,
     qDua: (name: string) => `How can I call upon Allah with ${name} in dua?`,
@@ -50,13 +53,13 @@ const labels = {
     dua: 'Dua-Hinweis',
     reflection: 'Reflexion',
     source: 'Quellenhinweis',
-    review: 'Wissenschaftlich ungeprüft',
+    review: 'Noch nicht von einem Gelehrten geprüft',
     reviewBody: 'Diese Angaben stützen sich auf offene Quellen und wurden nicht von einem qualifizierten Gelehrten geprüft.',
     reviewContact: 'Fehler gefunden oder sind Sie ein Gelehrter, der bei der Prüfung helfen kann?',
     reviewContactLink: 'Kontaktieren Sie uns',
     previous: 'Vorheriger Name',
     next: 'Nächster Name',
-    related: 'Verwandte Namen',
+    related: 'Weitere Namen',
     faq: 'Häufige Fragen',
     qMeaning: (name: string) => `Was bedeutet ${name}?`,
     qDua: (name: string) => `Wie kann ich Allah mit ${name} im Dua anrufen?`,
@@ -83,7 +86,7 @@ const labels = {
     reviewContactLink: 'Bize ulaşın',
     previous: 'Önceki isim',
     next: 'Sonraki isim',
-    related: 'İlgili isimler',
+    related: 'Diğer isimler',
     faq: 'Sık sorulan sorular',
     qMeaning: (name: string) => `${name} ne anlama gelir?`,
     qDua: (name: string) => `${name} ile Allah'a nasıl dua edebilirim?`,
@@ -99,7 +102,7 @@ function getAdjacentNames(name: NameEntry) {
 }
 
 function getRelatedNames(name: NameEntry) {
-  return [1, 2, 3]
+  return [2, 3, 4]
     .map((offset) => names[(name.id + offset - 1) % names.length])
     .filter((related) => related.id !== name.id)
 }
@@ -123,9 +126,9 @@ export function NameDetailArticle({ name, locale }: { name: NameEntry; locale: L
       <JsonLd data={nameFaqJsonLd(name, locale)} />
       <Breadcrumbs items={breadcrumbItems} />
       <header className="rounded-lg border border-gold/20 bg-surface p-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-gold-muted">#{name.id.toString().padStart(2, '0')}</p>
-          <NameDetailStarToggle nameId={name.id} locale={locale} />
+          <NameProgressActions name={name} language={locale} />
         </div>
         <p className="mt-6 text-right font-arabic text-7xl leading-tight text-primary" lang="ar" dir="rtl">
           {name.arabic}
@@ -136,10 +139,12 @@ export function NameDetailArticle({ name, locale }: { name: NameEntry; locale: L
             <dt className="text-sm text-muted">{text.transliteration}</dt>
             <dd className="mt-1 text-lg text-primary">{localizedTransliteration}</dd>
           </div>
-          <div>
-            <dt className="text-sm text-muted">{text.pronunciation}</dt>
-            <dd className="mt-1 text-lg text-primary">{name.pronunciation[locale]}</dd>
-          </div>
+          {locale === 'de' && (
+            <div>
+              <dt className="text-sm text-muted">{text.pronunciation}</dt>
+              <dd className="mt-1 text-lg text-primary">{name.pronunciation.de}</dd>
+            </div>
+          )}
           <div>
             <dt className="text-sm text-muted">{text.english}</dt>
             <dd className="mt-1 text-lg text-gold">{name.meanings.en}</dd>
@@ -153,6 +158,8 @@ export function NameDetailArticle({ name, locale }: { name: NameEntry; locale: L
             <dd className="mt-1 text-lg text-gold">{name.meanings.tr}</dd>
           </div>
         </dl>
+        <PronunciationAudio slug={name.slug} language={locale} />
+        <ShareName card={shareCard(name, locale)} locale={locale} />
       </header>
 
       <InfoBlock title={text.qMeaning(localizedTransliteration)} body={name.explanations[locale]} />

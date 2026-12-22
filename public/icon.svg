@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Daily Husna icon</title>
-  <desc id="desc">A dark square app icon with a gold crescent, dome and Allah calligraphy for Daily Husna.</desc>
+  <title id="title">LearnHusna icon</title>
+  <desc id="desc">A dark square app icon with a gold crescent, dome and Allah calligraphy for LearnHusna.</desc>
   <defs>
     <linearGradient id="gold" x1="96" y1="64" x2="416" y2="448" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#F8E7A8"/>
@@ -60,6 +60,6 @@
       paint-order="stroke"
       font-family="Georgia, 'Times New Roman', serif"
       font-size="44"
-    >Daily Husna</text>
+    >LearnHusna</text>
   </g>
 </svg>

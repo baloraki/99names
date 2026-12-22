@@ -1,4 +1,4 @@
-const CACHE_NAME = '99names-app-shell-v6'
+const CACHE_NAME = '99names-app-shell-v7'
 const APP_SHELL = [
   '/',
   '/names',

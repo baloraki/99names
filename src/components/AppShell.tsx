@@ -168,10 +168,10 @@ export function AppShell({ children, routeLanguage }: { children: ReactNode; rou
       </a>
       <header className={headerClassName}>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-          <Link href={language === 'de' ? '/de' : language === 'tr' ? '/tr' : '/'} className="focus-ring rounded-md" aria-label="Daily Husna">
+          <Link href={language === 'de' ? '/de' : language === 'tr' ? '/tr' : '/'} className="focus-ring rounded-md" aria-label="LearnHusna">
             <Image
               src="/logo.svg"
-              alt="Daily Husna logo"
+              alt="LearnHusna logo"
               width={512}
               height={512}
               priority

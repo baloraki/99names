@@ -17,8 +17,8 @@ function sanitizeText(value: string | null, fallback: string, maxLength: number)
 }
 
 function localizedKicker(locale: string): string {
-  if (locale === 'de') return 'Lerne die schoensten Namen Allahs'
-  if (locale === 'tr') return 'Esmaul Husna ile gunluk ogrenme'
+  if (locale === 'de') return 'Lerne die schönsten Namen Allahs'
+  if (locale === 'tr') return 'Her gün bir isim öğren'
   return 'Daily Asma ul Husna learning'
 }
 
@@ -71,7 +71,7 @@ export async function GET(request: Request) {
           >
             <div
               style={{
-                fontSize: 72,
+                fontSize: title.length > 56 ? 52 : 64,
                 fontWeight: 700,
                 lineHeight: 1.05,
               }}
@@ -80,7 +80,7 @@ export async function GET(request: Request) {
             </div>
             <div
               style={{
-                fontSize: 34,
+                fontSize: 30,
                 lineHeight: 1.25,
                 color: '#cbd5e1',
               }}

@@ -17,7 +17,10 @@ function esc(s: string): string {
 function renderUrl(entry: ReturnType<typeof generateSitemap>[number]): string {
   let xml = `  <url>\n    <loc>${esc(entry.url)}</loc>\n`
 
-  xml += `    <lastmod>${esc(entry.lastModified as string)}</lastmod>\n`
+  if (entry.lastModified) {
+    const date = new Date(entry.lastModified).toISOString()
+    xml += `    <lastmod>${esc(date)}</lastmod>\n`
+  }
   xml += `    <changefreq>${esc(entry.changeFrequency as string)}</changefreq>\n`
   xml += `    <priority>${entry.priority}</priority>\n`
 

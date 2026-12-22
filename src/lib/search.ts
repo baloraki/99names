@@ -7,7 +7,7 @@ function normalizeSearchText(value: string): string {
     .replace(/\p{M}/gu, '')
     .replace(/\u0640/g, '')
     .toLowerCase()
-    .trim()
+    .replace(/[-’'`\s]/gu, '')
 }
 
 export function searchNames(names: NameEntry[], query: string, language: Language = 'en'): NameEntry[] {

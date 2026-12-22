@@ -1,4 +1,4 @@
-# 99 Names
+# LearnHusna · 99 Names
 
 Open-source learning aid for the 99 Names of Allah — cautious, source-aware, and open for review.
 
@@ -12,7 +12,10 @@ A mobile-first PWA built with Next.js App Router. The app supports **German**, *
 - Local progress tracking (learned names, favorites, last viewed, language, schedule).
 - Optional contact form integration via Web3Forms.
 - PWA manifest + service worker for app-shell caching and offline fallback.
-- Native Web Push reminders (`2h`, `6h`, `daily`) with Supabase-backed subscriptions.
+- A self-paced 99-day plan uses existing local progress. Optional calendar exports schedule one daily reminder at 09:00 local time for each remaining name. Re-importing can create duplicates.
+- Name-specific WhatsApp links and 1080 × 1920 PNG cards with an optional personal greeting. Only opening WhatsApp passes the message to that service.
+- Printable A4 flashcards at `/printable-cards`, `/de/lernkarten` and `/tr/esmaul-husna-kartlari`. Use the browser print dialog to save an 11-page PDF.
+- Audio controls only appear for reviewed, licensed MP3 files registered in `src/components/PronunciationAudio.tsx` and placed in `public/audio/`. No recordings are bundled. English and Turkish use their own transliterations while the separate phonetic guide is German only.
 
 ## Tech Stack
 
@@ -76,7 +79,7 @@ NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=
 
 This value is intentionally public (`NEXT_PUBLIC_*`) and visible in the client bundle.
 
-### Optional: push reminders
+### Inactive Web Push configuration
 
 ```bash
 NEXT_PUBLIC_VAPID_PUBLIC_KEY=
@@ -94,7 +97,7 @@ Keep `VAPID_PRIVATE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `CRON_SECRET` server-
 - `public/manifest.webmanifest` defines install metadata.
 - `public/sw.js` handles caching + push event handling.
 - First visit must be online so the service worker can install.
-- iOS push support requires installed Home Screen PWA on iOS/iPadOS 16.4+.
+- Web Push routes return 503 while disabled. No Vercel cron job is scheduled. Calendar exports work without Supabase.
 
 ## Content & Religious Disclaimer
 

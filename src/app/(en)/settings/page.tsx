@@ -3,7 +3,7 @@ import { SettingsClient } from '@/components/SettingsClient'
 import { buildMetadata, settingsAlternates } from '@/lib/seo'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Settings – 99 Names Learning Aid',
+  title: 'Settings – LearnHusna',
   description: 'Manage local language, learning progress and reminder settings for the 99 Names learning aid.',
   path: '/settings',
   locale: 'en',

@@ -14,9 +14,6 @@ type Phase = 'question' | 'answer'
 type DragDir = null | 'left' | 'right' | 'up'
 
 const SWIPE_THRESHOLD = 80
-// Set to true to re-enable the audio feature
-const AUDIO_ENABLED = false
-
 function seededShuffle<T>(input: T[], seed: number): T[] {
   const arr = [...input]
   let s = seed || 1
@@ -40,7 +37,6 @@ export function LearnClient({ embedded = false, locale }: { embedded?: boolean; 
   const [reversed, setReversed] = useState(false)
   const [drag, setDrag] = useState<{ x: number; y: number; active: boolean }>({ x: 0, y: 0, active: false })
   const [shuffleSeed, setShuffleSeed] = useState(() => Math.floor(Math.random() * 1_000_000) + 1)
-  const [audioState, setAudioState] = useState<'idle' | 'playing' | 'unsupported'>('idle')
   const cardRef = useRef<HTMLDivElement | null>(null)
   const dragStartRef = useRef<{ x: number; y: number } | null>(null)
 
@@ -133,34 +129,6 @@ export function LearnClient({ embedded = false, locale }: { embedded?: boolean; 
     setOffset(0)
   }, [actions])
 
-  const handleAudio = useCallback(() => {
-    if (!current) return
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setAudioState('unsupported')
-      return
-    }
-    try {
-      window.speechSynthesis.cancel()
-      const utterance = new SpeechSynthesisUtterance(current.arabic)
-      utterance.lang = 'ar-SA'
-      utterance.rate = 0.85
-      utterance.onstart = () => setAudioState('playing')
-      utterance.onend = () => setAudioState('idle')
-      utterance.onerror = () => setAudioState('idle')
-      window.speechSynthesis.speak(utterance)
-    } catch {
-      setAudioState('idle')
-    }
-  }, [current])
-
-  useEffect(() => {
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel()
-      }
-    }
-  }, [])
-
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName
@@ -184,8 +152,6 @@ export function LearnClient({ embedded = false, locale }: { embedded?: boolean; 
         handleRepeat()
       } else if (e.key === 'f' || e.key === 'F') {
         handleFavorite()
-      } else if ((e.key === 'a' || e.key === 'A') && AUDIO_ENABLED) {
-        handleAudio()
       }
     }
     window.addEventListener('keydown', handler)
@@ -198,7 +164,6 @@ export function LearnClient({ embedded = false, locale }: { embedded?: boolean; 
     handleMarkLearned,
     handleRepeat,
     handleFavorite,
-    handleAudio,
   ])
 
   const dragDirection: DragDir = useMemo(() => {
@@ -316,7 +281,6 @@ export function LearnClient({ embedded = false, locale }: { embedded?: boolean; 
           reversed={reversed}
           isFavorite={isFavorite}
           shuffleOn={learnState.shuffle}
-          audioState={AUDIO_ENABLED ? audioState : 'unsupported'}
           cardRef={cardRef}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -326,7 +290,6 @@ export function LearnClient({ embedded = false, locale }: { embedded?: boolean; 
           onFlipSide={handleFlipSide}
           onToggleShuffle={handleToggleShuffle}
           onFavorite={handleFavorite}
-          onAudio={handleAudio}
           onSkip={handleSkip}
           onMarkLearned={handleMarkLearned}
           onRepeat={handleRepeat}
@@ -418,7 +381,6 @@ function CardMode({
   reversed,
   isFavorite,
   shuffleOn,
-  audioState,
   cardRef,
   onPointerDown,
   onPointerMove,
@@ -428,7 +390,6 @@ function CardMode({
   onFlipSide,
   onToggleShuffle,
   onFavorite,
-  onAudio,
   onSkip,
   onMarkLearned,
   onRepeat,
@@ -444,7 +405,6 @@ function CardMode({
   reversed: boolean
   isFavorite: boolean
   shuffleOn: boolean
-  audioState: 'idle' | 'playing' | 'unsupported'
   cardRef: React.RefObject<HTMLDivElement | null>
   onPointerDown: (e: React.PointerEvent) => void
   onPointerMove: (e: React.PointerEvent) => void
@@ -454,7 +414,6 @@ function CardMode({
   onFlipSide: () => void
   onToggleShuffle: () => void
   onFavorite: () => void
-  onAudio: () => void
   onSkip: () => void
   onMarkLearned: () => void
   onRepeat: () => void
@@ -535,27 +494,10 @@ function CardMode({
             <p className="text-right font-arabic text-7xl leading-tight tracking-wide" lang="ar" dir="rtl">
               {name.arabic}
             </p>
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onAudio() }}
-                disabled={audioState === 'unsupported'}
-                className={`focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-surface-soft text-base transition-colors ${
-                  audioState === 'unsupported'
-                    ? 'opacity-40 cursor-not-allowed'
-                    : audioState === 'playing'
-                      ? 'border-gold/55 bg-gold/15 text-gold'
-                      : 'text-muted hover:text-gold/80'
-                }`}
-                aria-label={audioState === 'unsupported' ? dict.learn.audioUnavailable : dict.learn.audioLabel}
-                title={audioState === 'unsupported' ? dict.learn.audioUnavailable : dict.learn.audioLabel}
-                data-no-swipe
-              >
-                <span aria-hidden="true">🔊</span>
-              </button>
+            <div className="mt-3 flex flex-wrap items-center justify-end gap-3">
               <div className="text-right">
                 <p className="text-2xl font-semibold italic">{name.transliteration[language]}</p>
-                <p className="mt-0.5 text-sm text-gold-muted tracking-widest">{name.pronunciation[language]}</p>
+                {language === 'de' && <p className="mt-0.5 text-sm text-gold-muted tracking-widest">{name.pronunciation[language]}</p>}
               </div>
             </div>
           </>
@@ -582,7 +524,7 @@ function CardMode({
                 <p className="text-right font-arabic text-7xl leading-tight tracking-wide" lang="ar" dir="rtl">
                   {name.arabic}
                 </p>
-                <p className="mt-1.5 text-right text-sm text-gold-muted tracking-widest">{name.pronunciation[language]}</p>
+                {language === 'de' && <p className="mt-1.5 text-right text-sm text-gold-muted tracking-widest">{name.pronunciation[language]}</p>}
                 <p className="mt-3 leading-7 text-muted text-sm">{name.explanations[language]}</p>
               </div>
             ) : (

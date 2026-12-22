@@ -171,6 +171,7 @@ export function QuizSession({ locale }: { locale: Language }) {
   if (!srs.ready) {
     return (
       <div className="rounded-2xl border border-white/10 bg-surface p-6 text-sm text-muted">
+        <h1 className="mb-3 text-3xl font-semibold text-primary">{t.title}</h1>
         <p>{t.intro}</p>
       </div>
     )
