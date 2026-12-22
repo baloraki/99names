@@ -539,3 +539,40 @@ textarea {
 .language-select:focus-visible {
   box-shadow: 0 0 0 2px var(--color-focus-ring), 0 0 0 5px var(--color-background);
 }
+
+@page cards {
+  background: white;
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  :root:has(.print-cards) { color-scheme: light !important; background: white !important; }
+  html:has(.print-cards),
+  body:has(.print-cards) {
+    page: cards;
+    background: white;
+    color: black;
+  }
+  body:has(.print-cards) > :not(main) { display: none !important; }
+  #main-content:has(.print-cards) { padding: 0; max-width: none; }
+  .card-sheet { margin: 0; break-inside: avoid; }
+  .card-sheet:not(:last-child) { break-after: page; }
+  .card-sheet > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 84mm);
+    gap: 0;
+  }
+  .card-sheet a {
+    padding: 3mm;
+    background: white;
+    border: 0.25mm dashed #888;
+    border-radius: 0;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .card-sheet * { color: black !important; }
+  .card-sheet .font-arabic { font-size: 22pt; }
+  .card-sheet strong { font-size: 12pt; }
+  .card-sheet .text-sm { font-size: 9pt; }
+}

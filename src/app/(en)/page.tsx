@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Suspense } from 'react'
+import { StudyLinks } from '@/components/StudyLinks'
+import { DailyPlan } from '@/components/DailyPlan'
+import { verses } from '@/data/verses'
 import { JsonLd } from '@/components/JsonLd'
 import { LanguageRedirect } from '@/components/LanguageRedirect'
 import { LearningProgressWidget } from '@/components/LearningProgressWidget'
-import { RandomDuaSnippet, RandomDuaSnippetFallback } from '@/components/RandomDuaSnippet'
 import { firstName, names } from '@/data/names'
 import { buildMetadata, homeAlternates } from '@/lib/seo'
 import { homeFaqJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/structuredData'
@@ -35,12 +36,13 @@ export default function HomePage() {
             99 Names of Allah
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-            Learn the 99 Names of Allah with Arabic, transliteration, meaning, dua usage, reflection, and source-aware notes. The app is built for steady learning without exaggerated claims or keyword-stuffed content.
+            Explore each name in Arabic, learn its meaning and practise with flashcards. Start with one name today.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link className="btn-primary" href="/names">Browse all names</Link>
             <Link className="btn-secondary" href="/learn">Start learning</Link>
           </div>
+          <StudyLinks locale="en" />
         </div>
         <section className="rounded-lg border border-gold/25 hero-gradient-surface p-6">
           <h2 className="text-sm uppercase tracking-[0.18em] text-gold">{firstName.meanings.en}</h2>
@@ -54,11 +56,13 @@ export default function HomePage() {
         </section>
       </section>
 
+      <DailyPlan locale="en" />
+
       <section className="max-w-6xl space-y-4">
         <h2 className="text-3xl font-semibold">What are the 99 Names of Allah?</h2>
         <div className="space-y-4 text-base leading-8 text-muted">
           <p>
-            The 99 Names of Allah are commonly studied as Asma ul Husna, the beautiful names by which Muslims remember Allah and reflect on His perfect attributes. Learners often search for the 99 names of Allah with meaning so they can recognize the Arabic names, pronounce them carefully, and understand a short meaning in their own language.
+            The 99 Names of Allah are commonly studied as Asma ul Husna, the beautiful names by which Muslims remember Allah and reflect on His perfect attributes. Open a name to explore its meaning, a personal dua example and the source notes.
           </p>
           <p>
             The general concept of calling upon Allah by His beautiful names is rooted in Islamic teaching, and the report that Allah has ninety-nine names is authentically known. This app treats the exact common list with caution: it does not claim every individual entry is independently sahih-confirmed unless the dataset source note supports that claim.
@@ -69,16 +73,16 @@ export default function HomePage() {
         </p>
         <div className="mt-5 space-y-5">
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
-            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">اللَّهُ لاَ إِلَهَ إِلاَّ هُ</p>
-            <p className="mt-3 text-sm text-muted">Allah! There is no god but He. (2:255)</p>
+            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">{verses.kursiOpening}</p>
+            <p className="mt-3 text-sm text-muted">Allah! There is no god but He. (2:255, excerpt)</p>
           </article>
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
-            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">وَلِلّهِ الأَسْمَاء الْحُسْنَى فَادْعُوهُ بِهَا وَذَرُواْ الَّذِينَ يُلْحِدُونَ فِي</p>
-            <p className="mt-3 text-sm text-muted">And to Allah belong the best names, so invoke Him by them. And leave [the company of] those who practice deviation concerning His names. They will be recompensed for what they have been doing. (7:180)</p>
+            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">{verses.araf}</p>
+            <p className="mt-3 text-sm text-muted">And to Allah belong the best names, so invoke Him by them. And leave [the company of] those who practice deviation concerning His names. They will be recompensed for what they have been doing. <a className="underline" href="https://quran.com/7/180">(7:180)</a></p>
           </article>
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
             <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ</p>
-            <p className="mt-3 text-sm text-muted">Allah! There is no Allah save Him. His are the most beautiful names. (20:8)</p>
+            <p className="mt-3 text-sm text-muted">Allah! There is no god but Him. His are the most beautiful names. (20:8)</p>
           </article>
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
             <p className="text-right font-arabic text-2xl leading-relaxed text-primary md:text-3xl" lang="ar" dir="rtl">هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ</p>
@@ -86,10 +90,6 @@ export default function HomePage() {
           </article>
         </div>
       </section>
-
-      <Suspense fallback={<RandomDuaSnippetFallback locale="en" />}>
-        <RandomDuaSnippet locale="en" />
-      </Suspense>
 
       <section className="grid gap-6 md:grid-cols-4">
         <Link className="rounded-lg border border-white/10 bg-surface p-5 hover:border-gold/50 focus-ring" href="/names">

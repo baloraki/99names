@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Suspense } from 'react'
+import { StudyLinks } from '@/components/StudyLinks'
+import { DailyPlan } from '@/components/DailyPlan'
+import { verses } from '@/data/verses'
 import { JsonLd } from '@/components/JsonLd'
 import { LearningProgressWidget } from '@/components/LearningProgressWidget'
-import { RandomDuaSnippet, RandomDuaSnippetFallback } from '@/components/RandomDuaSnippet'
 import {firstName, names} from '@/data/names'
 import { buildMetadata, homeAlternates } from '@/lib/seo'
 import { homeFaqJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/structuredData'
@@ -30,12 +31,13 @@ export default function GermanHomePage() {
             Die 99 Namen Allahs
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-            Eine ruhige Lernhilfe für Allahs schöne Namen mit Arabisch, Transliteration, Bedeutung, Dua-Hinweisen und Reflexion. Die Inhalte bleiben quellenbewusst und erheben keine unbelegte Einzelbehauptung zur verbreiteten Liste.
+            Lerne jeden Tag einen Namen mit arabischer Schreibweise, Bedeutung und einem Dua-Beispiel. Wiederhole die Namen mit Lernkarten und Quiz.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link className="btn-primary" href="/de/namen">99 Namen Allahs Bedeutung</Link>
+            <Link className="btn-primary" href="/de/namen">Alle 99 Namen ansehen</Link>
             <Link className="btn-secondary" href="/de/lernen">Lernmodus öffnen</Link>
           </div>
+          <StudyLinks locale="de" />
         </div>
         <section className="rounded-lg border border-gold/25 hero-gradient-surface p-6">
           <h2 className="text-sm uppercase tracking-[0.18em] text-gold">{firstName.meanings.de}</h2>
@@ -49,22 +51,24 @@ export default function GermanHomePage() {
         </section>
       </section>
 
+      <DailyPlan locale="de" />
+
       <section className="max-w-6xl space-y-4">
         <h2 className="text-3xl font-semibold">Was sind die 99 Namen Allahs?</h2>
         <p className="leading-8 text-muted">
-          Muslime lernen die schönen Namen Allahs, um Allah mit Ehrfurcht zu gedenken, die Bedeutungen zu verstehen und Dua bewusster zu formulieren. Diese deutschsprachige Route zeigt die verfügbaren deutschen Bedeutungen aus dem Datensatz und verweist auf Detailseiten mit Quellenhinweis und Review-Markierung.
+          Muslime lernen die schönen Namen Allahs, um Allah mit Ehrfurcht zu gedenken, die Bedeutungen zu verstehen und Dua bewusster zu formulieren. Zu jedem Namen findest du eine kurze Erklärung, eine Anregung für dein persönliches Dua und Hinweise zu den Quellen.
         </p>
         <p className="rounded-lg border border-gold/20 bg-surface p-4 text-sm leading-6 text-muted">
           Hinweis: Die App nutzt eine verbreitete Lernreihenfolge. Religiöse Inhalte sollten vor öffentlicher Verwendung fachkundig geprüft werden.
         </p>
         <div className="mt-5 space-y-5">
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
-            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">اللَّهُ لاَ إِلَهَ إِلاَّ هُ</p>
-            <p className="mt-3 text-sm text-muted">Allah - es gibt keinen Gott außer Ihm. (2:255)</p>
+            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">{verses.kursiOpening}</p>
+            <p className="mt-3 text-sm text-muted">Allah - es gibt keinen Gott außer Ihm. (2:255, Auszug)</p>
           </article>
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
-            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">وَلِلّهِ الأَسْمَاء الْحُسْنَى فَادْعُوهُ بِهَا وَذَرُواْ الَّذِينَ يُلْحِدُونَ فِي</p>
-            <p className="mt-3 text-sm text-muted">Und Allahs sind die schönsten Namen; so ruft Ihn mit ihnen an. Und lasst diejenigen, die mit Seinen Namen abwegig umgehen. Ihnen wird vergolten, was sie zu tun pflegten. (7:180)</p>
+            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">{verses.araf}</p>
+            <p className="mt-3 text-sm text-muted">Und Allahs sind die schönsten Namen; so ruft Ihn mit ihnen an. Und lasst diejenigen, die mit Seinen Namen abwegig umgehen. Ihnen wird vergolten, was sie zu tun pflegten. <a className="underline" href="https://quran.com/7/180">(7:180)</a></p>
           </article>
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
             <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ</p>
@@ -76,10 +80,6 @@ export default function GermanHomePage() {
           </article>
         </div>
       </section>
-
-      <Suspense fallback={<RandomDuaSnippetFallback locale="de" />}>
-        <RandomDuaSnippet locale="de" />
-      </Suspense>
 
       <section className="grid gap-4 md:grid-cols-4">
         <Link className="rounded-lg border border-white/10 bg-surface p-5 hover:border-gold/50 focus-ring" href="/de/namen">

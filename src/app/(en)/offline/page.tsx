@@ -3,7 +3,7 @@ import { TranslatedLegalPage } from '@/components/TranslatedLegalPage'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Offline – 99 Names Learning Aid',
+  title: 'Offline – LearnHusna',
   description: 'Offline fallback page for cached 99 Names learning aid content and locally bundled name data.',
   path: '/offline',
   locale: 'en',

@@ -20,7 +20,6 @@ const localePathBuilders: Record<Language, (slug: string) => string> = {
 export function generateSitemap(): MetadataRoute.Sitemap {
   const staticEntries = staticSitemapPages.map((page) => ({
     url: absoluteUrl(page.path),
-    lastModified: new Date().toISOString(),
     changeFrequency: page.changeFrequency,
     priority: page.priority,
     ...('alternates' in page && page.alternates
@@ -39,7 +38,6 @@ export function generateSitemap(): MetadataRoute.Sitemap {
     for (const locale of ['en', 'de', 'tr'] as const) {
       nameEntries.push({
         url: absoluteUrl(localePathBuilders[locale](name.slug)),
-        lastModified: new Date().toISOString(),
         changeFrequency: NAME_CHANGE_FREQUENCY,
         priority: NAME_PRIORITY,
         alternates: { languages: absAlternates },

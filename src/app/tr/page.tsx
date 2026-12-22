@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Suspense } from 'react'
+import { StudyLinks } from '@/components/StudyLinks'
+import { DailyPlan } from '@/components/DailyPlan'
+import { verses } from '@/data/verses'
 import { JsonLd } from '@/components/JsonLd'
 import { LearningProgressWidget } from '@/components/LearningProgressWidget'
-import { RandomDuaSnippet, RandomDuaSnippetFallback } from '@/components/RandomDuaSnippet'
 import {firstName, names} from '@/data/names'
 import { buildMetadata, homeAlternates } from '@/lib/seo'
 import { homeFaqJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/structuredData'
@@ -30,12 +31,13 @@ export default function TurkishHomePage() {
             Allah&apos;ın 99 İsmi
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-            Arapça yazım, transliterasyon, Türkçe anlam, dua kullanımı ve tefekkür notlarıyla Esmaül Hüsna öğren. İçerik kaynak bilinciyle sunulur ve yaygın liste hakkında abartılı iddialardan kaçınır.
+            Her gün bir ismin Arapça yazılışını, okunuşunu ve anlamını öğren. Öğrendiklerini kartlarla ve kısa testlerle pekiştir.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link className="btn-primary" href="/tr/esmaul-husna">Esmaül Hüsna anlamları</Link>
             <Link className="btn-secondary" href="/tr/ogren">Öğrenme modunu aç</Link>
           </div>
+          <StudyLinks locale="tr" />
         </div>
         <section className="rounded-lg border border-gold/25 hero-gradient-surface p-6">
           <h2 className="text-sm uppercase tracking-[0.18em] text-gold">{firstName.meanings.tr}</h2>
@@ -49,22 +51,24 @@ export default function TurkishHomePage() {
         </section>
       </section>
 
+      <DailyPlan locale="tr" />
+
       <section className="max-w-6xl space-y-4">
         <h2 className="text-3xl font-semibold">Esmaül Hüsna nedir?</h2>
         <p className="leading-8 text-muted">
-          Esmaül Hüsna, Allah’ın güzel isimleri için kullanılan yaygın ifadedir. Bu Türkçe rota, veri setindeki Türkçe anlamları gösterir ve her detay sayfasında kaynak notunu, dua kullanımını, tefekkürü ve inceleme uyarısını görünür tutar.
+          Esmaül Hüsna, Allah’ın güzel isimleri için kullanılan yaygın ifadedir. Her ismin anlamını, dua örneğini ve kaynak notlarını birlikte inceleyebilirsin.
         </p>
         <p className="rounded-lg border border-gold/20 bg-surface p-4 text-sm leading-6 text-muted">
           Not: Bu uygulama bir öğrenme yardımcısıdır. Dini içerik kamuya açık kullanımdan önce uzman kişilerce incelenmelidir.
         </p>
         <div className="mt-5 space-y-5">
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
-            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">اللَّهُ لاَ إِلَهَ إِلاَّ هُ</p>
-            <p className="mt-3 text-sm text-muted">Allah, O&apos;ndan başka ilâh olmayandır. (2:255)</p>
+            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">{verses.kursiOpening}</p>
+            <p className="mt-3 text-sm text-muted">Allah, O&apos;ndan başka ilâh olmayandır. (2:255, ilk bölüm)</p>
           </article>
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
-            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">وَلِلّهِ الأَسْمَاء الْحُسْنَى فَادْعُوهُ بِهَا وَذَرُواْ الَّذِينَ يُلْحِدُونَ فِي</p>
-            <p className="mt-3 text-sm text-muted">En güzel isimler Allah&apos;ındır; bu güzel isimlerle O&apos;na dua edin. O&apos;nun isimleri hakkında gerçeği çarpıtanları bırakın. Onlar yapmakta olduklarının cezasına çarptırılacaklardır. (7:180)</p>
+            <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">{verses.araf}</p>
+            <p className="mt-3 text-sm text-muted">En güzel isimler Allah&apos;ındır; bu güzel isimlerle O&apos;na dua edin. O&apos;nun isimleri hakkında gerçeği çarpıtanları bırakın. Onlar yapmakta olduklarının cezasına çarptırılacaklardır. <a className="underline" href="https://quran.com/7/180">(7:180)</a></p>
           </article>
           <article className="rounded-xl border border-white/10 surface-subtle p-4">
             <p className="text-right font-arabic text-3xl leading-relaxed text-primary" lang="ar" dir="rtl">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ</p>
@@ -76,10 +80,6 @@ export default function TurkishHomePage() {
           </article>
         </div>
       </section>
-
-      <Suspense fallback={<RandomDuaSnippetFallback locale="tr" />}>
-        <RandomDuaSnippet locale="tr" />
-      </Suspense>
 
       <section className="grid gap-4 md:grid-cols-4">
         <Link className="rounded-lg border border-white/10 bg-surface p-5 hover:border-gold/50 focus-ring" href="/tr/esmaul-husna">

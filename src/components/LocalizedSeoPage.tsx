@@ -13,6 +13,7 @@ import {
   getLocalizedNamePath,
   getLocalizedNamesPath,
   getLocalizedSeoPath,
+  getLocalizedStaticPath,
   seoPageAlternates,
   type LocalizedSeoPage,
 } from '@/lib/seo'
@@ -405,10 +406,33 @@ export function LocalizedSeoQuizIntro({ locale }: { locale: Language }) {
 
 function AsmaPage({ locale }: { locale: Language }) {
   const text = copy.asma[locale]
+  const guide = {
+    en: ['How do Ar-Rahman and Ar-Rahim differ?', 'Learning with children', 'Pick two cards. Read one name aloud, cover its meaning and let the other person match it. Swap roles.', 'Print the cards'],
+    de: ['Was ist der Unterschied zwischen Ar-Rahman und Ar-Rahim?', 'Mit Kindern lernen', 'Wählt zwei Karten. Deckt die Bedeutungen ab und lest einen Namen vor. Wer findet die passende Bedeutung? Tauscht dann die Rollen.', 'Lernkarten ausdrucken'],
+    tr: ['Er-Rahmân ile Er-Rahîm arasındaki fark nedir?', 'Çocuklarla Esmaül Hüsna öğrenme', 'İki kart seçin ve anlamlarını kapatın. Bir ismi sesli okuyun. Kim doğru anlamı bulacak? Sonra rolleri değiştirin.', 'Kartları yazdır'],
+  } as const
+  const [compare, family, activity, print] = guide[locale]
   return (
     <div lang={locale} className="space-y-8">
       <JsonLd data={itemListJsonLd(names, locale)} />
       <PageIntro page="asma" locale={locale} />
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold">{compare}</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {names.slice(0, 2).map(name => (
+            <Link key={name.slug} className="rounded-lg border border-gold/30 bg-surface p-5" href={getLocalizedNamePath(locale, name.slug)}>
+              <h3 className="text-lg font-semibold">{name.transliteration[locale]}</h3>
+              <p className="mt-2 leading-7 text-muted">{name.explanations[locale]}</p>
+              <p className="mt-2 text-sm">{name.source?.[locale]}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-semibold">{family}</h2>
+        <p className="leading-7 text-muted">{activity}</p>
+        <Link className="btn-secondary" href={getLocalizedStaticPath('cards', locale)}>{print}</Link>
+      </section>
       <Link className="btn-primary" href={getLocalizedNamesPath(locale)}>{text.primaryCta}</Link>
       <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {names.map((name) => (

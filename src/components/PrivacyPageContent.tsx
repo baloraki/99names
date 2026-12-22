@@ -66,12 +66,9 @@ const content: Record<Language, PolicyContent> = {
         ],
       },
       {
-        heading: '5. Simple Analytics',
+        heading: '5. Teilen und Kalender',
         paragraphs: [
-          'Wir nutzen Simple Analytics (Simple Analytics B.V., Niederlande, https://www.simpleanalytics.com) zur datenschutzfreundlichen Reichweitenmessung.',
-          'Simple Analytics setzt keine Cookies, erstellt keine geräteübergreifenden Profile und überträgt keine Daten in Drittländer außerhalb der EU/des EWR. Erhoben werden anonymisierte, aggregierte Statistiken (z. B. Seitenaufrufe, Referrer, ungefähres Land aus der gekürzten IP-Adresse, Browser- und Geräte-Klasse). IP-Adressen werden nur kurzzeitig im Speicher verarbeitet und nicht gespeichert. Es entstehen keine personenbezogenen Profile.',
-          'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer cookiefreien, datensparsamen Reichweitenanalyse zur Verbesserung des Angebots). Da kein Zugriff auf Endgeräte-Informationen i. S. v. § 25 TDDDG erfolgt, ist keine Einwilligung erforderlich.',
-          'Mehr Informationen: https://docs.simpleanalytics.com/what-we-collect',
+          'Bilder und Kalenderdateien erstellt Ihr Browser lokal. Wenn Sie WhatsApp öffnen, werden der ausgewählte Name, die Bedeutung, der Link und Ihr optionaler Gruss an WhatsApp übergeben. Beim Import einer Erinnerung gelten die Einstellungen Ihres Kalenders.',
         ],
       },
       {
@@ -158,12 +155,9 @@ const content: Record<Language, PolicyContent> = {
         ],
       },
       {
-        heading: '5. Simple Analytics',
+        heading: '5. Sharing and calendar',
         paragraphs: [
-          'This website uses Simple Analytics (Simple Analytics B.V., Netherlands, https://www.simpleanalytics.com) for privacy-friendly reach measurement.',
-          'Simple Analytics sets no cookies, creates no cross-device profiles, and does not transfer data to third countries outside the EU/EEA. Anonymised, aggregated statistics are collected (e.g. page views, referrer, approximate country derived from the truncated IP address, browser and device class). IP addresses are processed only briefly in memory and are not stored. No personal profiles are created.',
-          'Legal basis: Art. 6(1)(f) GDPR (legitimate interest in cookie-free, data-minimised reach analysis to improve the service). Since no access to end-device information within the meaning of § 25 TDDDG takes place, no consent is required.',
-          'More information: https://docs.simpleanalytics.com/what-we-collect',
+          'Your browser creates images and calendar files locally. Opening WhatsApp passes the selected name, meaning, link and optional message to WhatsApp. Imported reminders follow the settings of your calendar.',
         ],
       },
       {
@@ -250,12 +244,9 @@ const content: Record<Language, PolicyContent> = {
         ],
       },
       {
-        heading: '5. Simple Analytics',
+        heading: '5. Paylaşım ve takvim',
         paragraphs: [
-          'Bu web sitesi, gizlilik dostu erişim ölçümü için Simple Analytics (Simple Analytics B.V., Hollanda, https://www.simpleanalytics.com) hizmetini kullanmaktadır.',
-          'Simple Analytics çerez yerleştirmez, cihazlar arası profil oluşturmaz ve AB/AEA dışındaki üçüncü ülkelere veri aktarmaz. Anonimleştirilmiş, toplu istatistikler toplanır (örn. sayfa görüntülemeleri, yönlendirici, kısaltılmış IP adresinden elde edilen yaklaşık ülke, tarayıcı ve cihaz sınıfı). IP adresleri yalnızca kısa süreliğine bellekte işlenir ve depolanmaz. Kişisel profil oluşturulmaz.',
-          'Hukuki dayanak: GDPR Madde 6(1)(f) – hizmeti iyileştirmek amacıyla çerezsiz, veri minimizasyonuna uygun erişim analizi yapılmasına yönelik meşru menfaat. § 25 TDDDG anlamında son kullanıcı cihazlarına erişim gerçekleşmediğinden, onay alınması gerekmemektedir.',
-          'Daha fazla bilgi: https://docs.simpleanalytics.com/what-we-collect',
+          'Görseller ve takvim dosyaları tarayıcınızda oluşturulur. WhatsApp bağlantısını açtığınızda seçtiğiniz isim, anlam, bağlantı ve varsa mesajınız WhatsApp’a aktarılır. İçe aktarılan hatırlatmalar için takvim ayarlarınız geçerlidir.',
         ],
       },
       {

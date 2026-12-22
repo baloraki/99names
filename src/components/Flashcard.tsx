@@ -69,9 +69,11 @@ export function Flashcard({
             </p>
             <p className="mt-3 text-lg font-semibold text-primary">{name.transliteration[language]}</p>
             <p className="mt-1 text-sm text-gold">{name.meanings[language]}</p>
-            <p className="mt-1 text-xs text-muted">
-              <span className="font-medium text-muted/80">{labels.pronunciation}:</span> {name.pronunciation[language]}
-            </p>
+            {language === 'de' && (
+              <p className="mt-1 text-xs text-muted">
+                <span className="font-medium text-muted/80">{labels.pronunciation}:</span> {name.pronunciation.de}
+              </p>
+            )}
           </div>
           <div className="space-y-2 text-sm leading-7 text-muted">
             <p className="text-xs uppercase tracking-[0.18em] text-gold-muted">{labels.explanation}</p>

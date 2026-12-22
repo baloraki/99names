@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 import type { Language } from '@/types/language'
 import type { NameEntry } from '@/types/name'
 
-export const SITE_NAME = '99 Names'
+export const SITE_NAME = 'LearnHusna'
 export const SITE_TAGLINE = 'Learn Asma ul Husna with meaning, dua, and reflection'
 export const DEFAULT_OG_IMAGE = '/api/og'
 
@@ -72,9 +72,14 @@ export function favoritesAlternates(): Record<string, string> {
   }
 }
 
-export type LocalizedStaticPage = 'about' | 'contact' | 'privacy' | 'imprint'
+export type LocalizedStaticPage = 'cards' | 'about' | 'contact' | 'privacy' | 'imprint'
 
 const localizedStaticPaths: Record<LocalizedStaticPage, Record<Language, string>> = {
+  cards: {
+    en: '/printable-cards',
+    de: '/de/lernkarten',
+    tr: '/tr/esmaul-husna-kartlari',
+  },
   about: {
     en: '/about',
     de: '/de/uber-uns',
@@ -284,7 +289,7 @@ export function buildMetadata({
   locale = 'en',
   alternates,
   type = 'website',
-  imageAlt = 'Daily Husna icon for the 99 Names learning aid',
+  imageAlt = 'LearnHusna icon for the 99 Names learning aid',
   index = true,
 }: BuildMetadataInput): Metadata {
   const shareImageUrl = buildOgImagePath({
@@ -432,6 +437,12 @@ export const staticSitemapPages = [
   { path: '/tr/dua', priority: 0.8, changeFrequency: 'monthly', alternates: seoPageAlternates('dua') },
   { path: '/tr/tefekkur', priority: 0.75, changeFrequency: 'monthly', alternates: seoPageAlternates('reflections') },
   { path: '/tr/quiz', priority: 0.65, changeFrequency: 'monthly', alternates: seoPageAlternates('quiz') },
+  ...locales.map((locale) => ({
+    path: getLocalizedStaticPath('cards', locale),
+    priority: 0.75,
+    changeFrequency: 'monthly' as const,
+    alternates: staticPageAlternates('cards'),
+  })),
   { path: '/about', priority: 0.5, changeFrequency: 'yearly', alternates: staticPageAlternates('about') },
   { path: '/de/uber-uns', priority: 0.5, changeFrequency: 'yearly', alternates: staticPageAlternates('about') },
   { path: '/tr/hakkimizda', priority: 0.5, changeFrequency: 'yearly', alternates: staticPageAlternates('about') },
@@ -456,7 +467,7 @@ export function sitemapEntry(
 ): MetadataRoute.Sitemap[number] {
   return {
     url: absoluteUrl(path),
-    lastModified: options.lastModified || new Date().toISOString(),
+    ...(options.lastModified && { lastModified: options.lastModified }),
     changeFrequency: options.changeFrequency,
     priority: options.priority,
     ...(options.alternates

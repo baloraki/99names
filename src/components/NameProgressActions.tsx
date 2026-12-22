@@ -8,19 +8,22 @@ import type { NameEntry } from '@/types/name'
 import { StarToggle } from './StarToggle'
 
 export function NameProgressActions({ name, language }: { name: NameEntry; language: Language }) {
-  const { progress, actions } = useAppState()
+  const { ready, progress, actions } = useAppState()
   const dict = getDict(language)
   const learned = progress.learnedIds.includes(name.id)
   const favorite = progress.favoriteIds.includes(name.id)
 
   useEffect(() => {
-    actions.setLastViewed(name.slug)
-  }, [actions, name.slug])
+    if (ready) {
+      actions.setLastViewed(name.slug)
+    }
+  }, [actions, name.slug, ready])
 
   return (
     <div className="flex flex-wrap items-center gap-3">
       <button
         type="button"
+        disabled={!ready}
         aria-pressed={learned}
         className={learned ? 'btn-secondary' : 'btn-primary'}
         onClick={() => learned ? actions.unmarkLearned(name.id) : actions.markLearned(name.id, name.slug)}
