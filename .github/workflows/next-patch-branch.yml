@@ -5,18 +5,26 @@ on:
     branches:
       - main
   delete:
-    branches:
-      - next-patch
+  pull_request:
+    paths:
+      - '.github/workflows/next-patch-branch.yml'
+      - '.github/scripts/sync-next-patch.sh'
+      - '.github/scripts/sync-next-patch.test.sh'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   sync-next-patch:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: next-patch-sync
+      cancel-in-progress: false
     if: |
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'delete' && github.event.ref == 'next-patch')
+      (github.event_name == 'delete' && github.event.ref_type == 'branch' && github.event.ref == 'next-patch')
 
     steps:
       - name: Checkout main
@@ -26,12 +34,15 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Sync next-patch to main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+      - name: Sync next-patch without overwriting work
+        run: bash .github/scripts/sync-next-patch.sh
 
-          # Create or force-update next-patch to point at main
-          git checkout main
-          git branch -f next-patch main
-          git push origin next-patch --force
+  test-sync:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise disposable Git branch sync scenarios
+        run: bash .github/scripts/sync-next-patch.test.sh

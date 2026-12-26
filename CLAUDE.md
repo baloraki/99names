@@ -31,4 +31,5 @@ See **[AGENTS.md](./AGENTS.md)** for all project instructions, coding rules, con
 ### CI expectations
 - GitHub Actions runs lint → typecheck → test → build on every push to `main` and every PR.
 - All four must pass for a PR to be mergeable.
-- The `next-patch` branch is auto-synced to `main` by a workflow — never commit directly to it.
+- Vercel auto-builds only `main` and `next-patch`; feature branches rely on GitHub Actions.
+- The `next-patch` sync skips identical trees and preserves ahead/diverged work. Never force-push or commit directly to it.
