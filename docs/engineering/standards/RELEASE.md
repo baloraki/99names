@@ -1,0 +1,9 @@
+# Release, CI and cost standards
+
+- Feature branches/PRs: run full project CI (lint, typecheck, tests, build, security checks when applicable). No Vercel deploy per feature commit when the project uses a deliberate preview branch.
+- For Vercel projects with main + next-patch: configure `git.deploymentEnabled` as `{"**":false,"main":true,"next-patch":true}`. Test the policy. Use intentional preview on next-patch, and batch approved release changes for main. Other projects adapt branch naming and hosting rather than blindly copying this configuration.
+- Compare exact trees before branch sync. Skip equal trees, preserve ahead/diverged commits, distinguish missing branch from network/auth errors, serialize workflows and use normal fast-forward pushes; no force-push or destructive resets. A real change synced from main can still create a preview build, so promote already-tested next-patch content when feasible. Don't claim every merge costs zero builds.
+- CI is the approval gate: validate exact head and base, preserve protected checks, don't merge blindly. Avoid remote builds until local/CI checks pass where feasible; don't repeatedly rebuild failing unchanged commits. Verify exact deployment, public health and critical user flows; distinguish a technical deploy from business readiness.
+- Pin reviewed action/automation versions. Least privilege for workflows; no write permissions or secret-bearing contexts for untrusted PRs. Use separate controlled release jobs/grants when appropriate.
+- Review migration compatibility/rollback and environment variables before deployment. Protect test/prod boundaries and keep a rollback path. No paid plan changes or real money operations without approval.
+- PR: explain what changed, tests with results, risk, migration/config notes, optional screenshots, issue reference if the project uses tracking. Use clear Conventional Commits and small branches.

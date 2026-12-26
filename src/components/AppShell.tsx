@@ -9,7 +9,7 @@ import { names } from '@/data/names'
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition'
 import { getDict, LANGUAGES } from '@/lib/i18n'
 import { isLanguage } from '@/lib/languagePreference'
-import { getEquivalentLocalizedPath, getLocalizedFavoritesPath, getLocalizedLearnQuizPath, getLocalizedSeoPath, getLocalizedSettingsPath, getLocalizedStaticPath } from '@/lib/seo'
+import { getEquivalentLocalizedPath, getLocalizedHomePath, getLocalizedFavoritesPath, getLocalizedLearnQuizPath, getLocalizedSeoPath, getLocalizedSettingsPath, getLocalizedStaticPath } from '@/lib/seo'
 import { storage } from '@/lib/storage'
 import type { Language } from '@/types/language'
 // import { PushPermissionNudge } from './PushPermissionNudge'
@@ -308,6 +308,36 @@ export function AppShell({ children, routeLanguage }: { children: ReactNode; rou
           <Link href={getLocalizedStaticPath('privacy', language)} className="hover:text-gold transition-colors">{language === 'de' ? 'Datenschutz' : language === 'tr' ? 'Gizlilik' : 'Privacy'}</Link>
           <Link href={getLocalizedStaticPath('imprint', language)} className="hover:text-gold transition-colors">{language === 'de' ? 'Impressum' : language === 'tr' ? 'Künye' : 'Imprint'}</Link>
         </div>
+        <nav
+          aria-label={dict.settings.language}
+          className="mx-auto mt-3 flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4"
+        >
+          {LANGUAGES.map((item) => {
+            const equivalentPath = getEquivalentLocalizedPath(pathname, item.value)
+            const href = item.value !== language && equivalentPath === pathname
+              ? getLocalizedHomePath(item.value)
+              : equivalentPath
+
+            return (
+              <Link
+                key={item.value}
+                href={href}
+                hrefLang={item.value}
+                lang={item.value}
+                prefetch={false}
+                aria-current={href === pathname ? 'page' : undefined}
+                className="focus-ring rounded-sm hover:text-gold transition-colors"
+                onClick={(event) => {
+                  if (!event.defaultPrevented && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+                    storage.setLanguage(item.value)
+                  }
+                }}
+              >
+                {item.label}
+              </Link>
+            )
+          })}
+        </nav>
       </footer>
 
       {mobileMenuOpen ? (

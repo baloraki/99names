@@ -1,5 +1,9 @@
 # AGENTS.md — AI Agent Instructions for `99names`
 
+## Shared engineering baseline
+
+Read the locally versioned [shared AGENTS](docs/engineering/standards/AGENTS.md), [coding](docs/engineering/standards/CODING.md), [security](docs/engineering/standards/SECURITY.md) and [release](docs/engineering/standards/RELEASE.md) rules, plus the applicable profiles in `docs/engineering/profiles/` (TypeScript and React/Next.js). Their exact source revision is in `docs/engineering/standards.lock.json`. Do not edit managed copies; propose changes in the central standards repository. Existing project-specific requirements and stricter safeguards below still apply. If a general rule conflicts with a local domain constraint, report the conflict and preserve the security floor.
+
 > **Canonical instruction file.** All AI coding agents (Copilot, Claude, Codex, etc.) should read this file before making any changes to this repository.
 
 <!-- BEGIN:nextjs-agent-rules -->
