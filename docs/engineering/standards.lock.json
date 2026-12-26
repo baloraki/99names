@@ -1,0 +1,15 @@
+{
+  "files": {
+    "profiles/react-nextjs.md": "4ff9e093cb67524a2d5b89fd6b7ffd55e523d27f3f5b17a629b0abe6e50cac36",
+    "profiles/typescript.md": "cae84e1a120980065b69fdfe4b4d1b18540c5e9b8bb46d02e6ec0e5f117dd6cd",
+    "standards/AGENTS.md": "50e1a32bbb96593c7a6eee75c91104d7b97a9c327e098dd88a2a091798c2199d",
+    "standards/CODING.md": "8611cba94f288e866b46c369974ece112c59a8f006357faa3d6b85a4873aa45f",
+    "standards/RELEASE.md": "ac774fd0e8c8ad8f0e5a589d67819d57263326f387ae5f3e925a033451ade865",
+    "standards/SECURITY.md": "1b3f5f878e94bd22f248f183b1ba95da1a76a896ee47d7ea6662ef99ac1cdc30"
+  },
+  "profiles": [
+    "react-nextjs",
+    "typescript"
+  ],
+  "revision": "2452c5b0c2e77efa3ffdcaf9fb4db3650b54dea4"
+}
