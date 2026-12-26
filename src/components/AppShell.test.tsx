@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { storage } from '@/lib/storage'
 import { AppShell } from './AppShell'
 
 const navigationMock = vi.hoisted(() => ({
@@ -18,9 +20,10 @@ vi.mock('next/image', () => ({
 }))
 
 vi.mock('next/link', () => ({
-  default: ({ children, href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
-    <a href={href} {...props}>{children}</a>
-  ),
+  default: ({ children, href, prefetch, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean }) => {
+    void prefetch
+    return <a href={href} {...props}>{children}</a>
+  },
 }))
 
 vi.mock('next/navigation', () => ({
@@ -56,6 +59,33 @@ afterEach(() => {
 })
 
 describe('AppShell', () => {
+  it.each([
+    { routeLanguage: 'en' as const, pathname: '/' },
+    { routeLanguage: 'de' as const, pathname: '/de' },
+    { routeLanguage: 'tr' as const, pathname: '/tr' },
+  ])('renders real cross-language home links without JavaScript ($routeLanguage)', ({ routeLanguage, pathname }) => {
+    navigationMock.pathname = pathname
+    const html = renderToStaticMarkup(
+      <AppShell routeLanguage={routeLanguage}><div>Content</div></AppShell>,
+    )
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    const footer = doc.querySelector('footer')
+    expect(footer?.querySelector('a[hreflang="en"]')?.getAttribute('href')).toBe('/')
+    expect(footer?.querySelector('a[hreflang="de"]')?.getAttribute('href')).toBe('/de')
+    expect(footer?.querySelector('a[hreflang="tr"]')?.getAttribute('href')).toBe('/tr')
+  })
+
+  it('links directly to equivalent localized detail pages and stores the chosen language', () => {
+    navigationMock.pathname = '/de/namen/ar-rahman'
+    render(<AppShell routeLanguage="de"><div>Inhalt</div></AppShell>)
+
+    const english = screen.getByRole('link', { name: 'English' })
+    expect(english).toHaveAttribute('href', '/names/ar-rahman')
+    expect(screen.getByRole('link', { name: 'Türkçe' })).toHaveAttribute('href', '/tr/esmaul-husna/ar-rahman')
+    fireEvent.click(english)
+    expect(storage.getLanguage()).toBe('en')
+  })
+
   it('renders the language switcher only once', async () => {
     render(
       <AppShell routeLanguage="de">
