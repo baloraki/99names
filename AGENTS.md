@@ -60,6 +60,15 @@ npm run build
 
 ---
 
+## Release and build budget
+
+- Use feature branches and pull requests; GitHub Actions runs lint, typecheck, tests and build before merging.
+- Vercel Git deployments are limited to `main` (production) and `next-patch` (intentional preview). Do not trigger a Vercel deployment for each feature commit.
+- Batch related changes. Verify CI before releasing, and verify the exact live deployment afterwards.
+- The branch sync skips identical trees and only fast-forwards or recreates `next-patch`; it must never force-push or overwrite independent work.
+
+---
+
 ## Non-negotiable coding rules
 
 ### Religious content
